@@ -136,10 +136,25 @@ h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
 .tag { font: .8rem var(--mono); color: var(--muted); margin: 0 0 .5rem; }
 
 .feature {
+  --pad: 1.5rem;
   display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem 2.5rem; align-items: start;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem;
-  border-top: 4px solid var(--accent);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: var(--pad);
+  overflow: hidden;
 }
+/* Finora is a web app, so its card is a browser window: the bar sits flush with the card's edges. */
+.browser-bar {
+  grid-column: 1 / -1; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+  display: flex; align-items: center; gap: 1rem; padding: .6rem 1rem;
+  background: var(--code); border-bottom: 1px solid var(--line);
+}
+.nav-arrows { font-size: .95rem; letter-spacing: .5rem; color: var(--muted); white-space: nowrap; }
+.url {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: .45rem;
+  padding: .3rem .8rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  font: .8rem var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.url .ic { --ic: var(--green); }
+.url .scheme { color: var(--muted); margin-right: -.45rem; }
 .feature h3 { font-size: 1.75rem; }
 .feature-intro > p:not(.tag) { margin: 0 0 1.25rem; }
 
@@ -183,7 +198,8 @@ h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
   .feature, .skills, .gallery { grid-template-columns: 1fr; }
   .gallery { grid-template-rows: auto; }
   .gallery .main { grid-row: auto; }
-  .feature { padding: 1rem; }
+  .feature { --pad: 1rem; }
+  .nav-arrows, .url .scheme { display: none; }
   .nav ul { gap: 1rem; font-size: .95rem; }
 }
 
