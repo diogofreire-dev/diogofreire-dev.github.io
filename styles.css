@@ -115,6 +115,7 @@ h1 { font-size: clamp(2.75rem, 8vw, 5rem); line-height: 1.15; letter-spacing: -.
 }
 .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.demo-note { margin: 1rem 0 0; font-size: .9rem; color: var(--muted); }
 
 /* Sections */
 section[id]:not(.hero) { padding: 3.5rem 0; }
